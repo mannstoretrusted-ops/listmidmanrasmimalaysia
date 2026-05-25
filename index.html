@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List Midman Rasmi Malaysia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base Variables */
+        :root { 
+            --bg: #f4f4f4; 
+            --card-bg: white; 
+            --text: black; 
+            --primary: #5814BF; 
+            --secondary-text: gray;
+        }
+        .dark-mode { 
+            --bg: #121212; 
+            --card-bg: #1e1e1e; 
+            --text: #ffffff; 
+            --secondary-text: #b3b3b3;
+        }
+
+        body { background-color: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; margin: 0; padding-top: 100px; padding-bottom: 50px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
+        
+        /* Top Bar */
+        .top-bar { position: fixed; top: 0; left: 0; width: 100%; height: 60px; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-sizing: border-box; font-weight: 700; z-index: 2000; }
+        .theme-toggle { cursor: pointer; background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; font-weight: 900; font-size: 0.7rem; }
+        
+        /* Profile & Cards */
+        .profile-container { text-align: center; background-color: var(--card-bg); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 400px; width: 85%; margin-bottom: 20px; }
+        .list-card { display: flex; flex-direction: column; background-color: var(--card-bg); padding: 20px; border-radius: 15px; border-left: 14px solid var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.1); width: 400px; margin-bottom: 20px; gap: 20px; }
+        .card-top { display: flex; align-items: center; gap: 20px; }
+        .name-container { display: flex; flex-direction: column; }
+        .button-row { display: flex; gap: 10px; align-items: center; width: 100%; }
+        
+        .hubungi-btn { background: linear-gradient(to bottom, var(--primary), #370CBE); color: white; padding: 12px 20px; text-decoration: none; border-radius: 25px; font-size: 0.8rem; font-weight: 900; text-align: center; flex-grow: 1; }
+        .plus-btn { background: var(--primary); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 1.5rem; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+        
+        .list-pfp { width: 65px; height: 65px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; }
+        h1 { font-size: 2rem; font-weight: 900; margin: 0; letter-spacing: 3px; }
+        .gradient-text { font-size: 1.5rem; font-weight: 900; margin: 10px 0; background: linear-gradient(to bottom, var(--primary), #370CBE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { color: var(--secondary-text); font-size: 0.8rem; margin-top: 5px; font-weight: 700; }
+        .footer-text { margin: 10px 0; font-weight: 700; font-size: 1.2rem; color: var(--primary); }
+        .store-name { font-weight: 900; color: var(--text); font-size: 1.2rem; } 
+        .verified-lmrm { font-size: 0.8rem; color: var(--secondary-text); margin-top: 2px; font-weight: 700; }
+        
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 3000; opacity: 0; visibility: hidden; transition: all 0.3s; }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+        .modal-card { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 320px; text-align: center; position: relative; display: flex; flex-direction: column; gap: 15px; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 1.5rem; cursor: pointer; font-weight: 900; }
+        .modal-pfp { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--primary); margin: 0 auto 10px; }
+        .channel-btn { background: var(--primary); color: white; padding: 10px; text-decoration: none; border-radius: 20px; font-size: 0.75rem; font-weight: 900; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <span>LIST MIDMAN RASMI MALAYSIA</span>
+        <button class="theme-toggle" onclick="toggleTheme()">DARK MODE</button>
+    </header>
+
+    <div class="profile-container">
+        <h1>LIST MIDMAN</h1>
+        <div class="gradient-text">RASMI MALAYSIA</div>
+        <div class="tagline">"SCAMMER TIDAK TAKUT TUHAN, SCAMMER TAKUT MIDMAN."</div>
+    </div>
+
+    <div class="footer-text">List Midman:</div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="aashop.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID AASHOP</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="#" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID AASHOP', 'aashop.jpg', 'FACEBOOK', 'https://www.facebook.com/share/g/KzHE2E2WqUYxWogu/', 'https://whatsapp.com/channel/0029ValN2JD2kNFjJht9o11t')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="amira.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID AMIRA</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601173807270" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID AMIRA', 'amira.jpg', null, null, 'https://whatsapp.com/channel/0029Vb2iNGs2ER6abtZcS80e')">+</button>
+        </div>
+    </div>
+    
+    <div class="list-card">
+        <div class="card-top">
+            <img src="anos.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID ANOS</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601161324347" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID ANOS', 'anos.jpg', null, null, 'https://whatsapp.com/channel/0029VagWV9Z9Bb5xZtcnlg1p')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="epol.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID EPOL</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/60137314591" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID EPOL', 'epol.jpg', 'FACEBOOK', 'https://www.facebook.com/share/1BtFDhhhQL/', 'https://whatsapp.com/channel/0029Vb2iNGs2ER6abtZcS80e')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="ok.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID IPANZZ</span>
+                <span class="verified-lmrm">Owner LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/60175970694" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID IPANZZ', 'ok.jpg', 'TELEGRAM', 'https://t.me/MID_IPANZZ', 'https://whatsapp.com/channel/0029VbCumPIKrWQy6Q9UHE18')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="fahim.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID FAHIM</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601161228654" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID FAHIM', 'fahim.jpg', 'FACEBOOK', 'https://www.facebook.com/share/15rQL772FF/', null)">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="kaito.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID KAITO</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601139740407" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID KAITO', 'kaito.jpg', 'WEBSITE', 'https://linktr.ee/kaitostoremy', null)">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="kusa.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID KUSA</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601170130314" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID KUSA', 'kusa.jpg', 'FACEBOOK', 'https://www.facebook.com/share/g/KzHE2E2WqUYxWogu/', null)">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="lex.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID LEX</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/60166105139" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID LEX', 'lex.jpg', 'FACEBOOK', 'https://www.facebook.com/share/g/1AwSx79tXF/', 'https://linktr.ee/lexstoremy')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="milo.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID MILO (PAGI)</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/60184035510" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID MILO (PAGI)', 'milo.jpg', 'FACEBOOK', 'https://www.facebook.com/groups/248406157332752/', 'https://milogaming.com')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="milo.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID MILO (MALAM)</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/60187905510" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID MILO (MALAM)', 'milo.jpg', 'FACEBOOK', 'https://www.facebook.com/groups/248406157332752/', 'https://milogaming.com')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="pilo.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID PILO</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601114942271" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID PILO', 'pilo.jpg', 'WEBSITE', 'https://pilotopup.com/my', 'https://whatsapp.com/channel/0029VbB7ynQGufJ1OrLC6k2J')">+</button>
+        </div>
+    </div>
+
+    <div class="list-card">
+        <div class="card-top">
+            <img src="slrmyshop.jpg" alt="Midman" class="list-pfp">
+            <div class="name-container">
+                <span class="store-name">MID SLRMYSHOP</span>
+                <span class="verified-lmrm">Verified LMRM</span>
+            </div>
+        </div>
+        <div class="button-row">
+            <a href="https://wa.me/601136871190" class="hubungi-btn">HUBUNGI KAMI</a>
+            <button class="plus-btn" onclick="openModal('MID SLRMYSHOP', 'slrmyshop.jpg', 'FACEBOOK', 'https://facebook.com/slrmyshop', 'https://slrmyshop.com')">+</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <span class="close-btn" onclick="closeModal()">×</span>
+            <img src="" alt="Profile" class="modal-pfp" id="modalPfp">
+            <h2 class="store-name" id="modalName">NAME</h2>
+            <a href="#" id="modalSocial" class="channel-btn">SOCIAL</a>
+            <a href="#" id="modalWa" class="channel-btn">WA CHANNEL</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.innerText = document.body.classList.contains('dark-mode') ? 'LIGHT MODE' : 'DARK MODE';
+        }
+
+        function openModal(name, pfp, socialLabel, socialUrl, waUrl) {
+            document.getElementById('modalName').innerText = name;
+            document.getElementById('modalPfp').src = pfp;
+            
+            const socialBtn = document.getElementById('modalSocial');
+            const waBtn = document.getElementById('modalWa');
+            
+            if (socialLabel) {
+                socialBtn.style.display = 'block';
+                socialBtn.innerText = socialLabel;
+                socialBtn.href = socialUrl;
+            } else {
+                socialBtn.style.display = 'none';
+            }
+            
+            if (waUrl) {
+                waBtn.style.display = 'block';
+                // Updated check: if the URL contains 'slrmyshop.com' or 'milogaming.com', label as WEBSITE
+                waBtn.innerText = (waUrl.includes('slrmyshop.com') || waUrl.includes('milogaming.com') || waUrl.includes('linktr.ee')) ? 'WEBSITE' : 'WA CHANNEL';
+                waBtn.href = waUrl;
+            } else {
+                waBtn.style.display = 'none';
+            }
+            
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+        
+        function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+    </script>
+</body>
+</html>
