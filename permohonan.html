@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permohonan - List Midman Rasmi Malaysia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #f4f4f4; --card-bg: white; --text: black; --primary: #5814BF; --secondary-text: gray; }
+        .dark-mode { --bg: #121212; --card-bg: #1e1e1e; --text: #ffffff; --secondary-text: #b3b3b3; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; margin: 0; padding-top: 100px; padding-bottom: 50px; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }
+        
+        /* Navigation & Footer */
+        .top-bar { position: fixed; top: 0; left: 0; width: 100%; height: 60px; background-color: var(--primary); color: white; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; box-sizing: border-box; font-weight: 700; z-index: 2000; font-size: 0.8rem; }
+        .menu-icon { cursor: pointer; padding: 10px; display: flex; flex-direction: column; justify-content: center; }
+        .bar { width: 25px; height: 3px; background-color: white; margin: 2px 0; border-radius: 2px; }
+        .side-menu { position: fixed; top: 60px; left: 0; width: 100%; background: var(--card-bg); color: var(--text); padding: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.2); display: none; flex-direction: column; align-items: center; z-index: 1500; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; opacity: 0; transform: translateY(-20px); transition: opacity 0.4s ease, transform 0.4s ease; }
+        .side-menu.show { display: flex; opacity: 1; transform: translateY(0); }
+        .side-menu a { padding: 15px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 1rem; width: 100%; text-align: center; display: block; }
+        .side-menu a.active { color: var(--primary); }
+        .menu-footer { margin-top: 30px; font-size: 0.65rem; color: var(--secondary-text); font-weight: 700; opacity: 0.7; }
+        .theme-toggle { cursor: pointer; background: rgba(0,0,0,0.1); border: none; padding: 10px 20px; border-radius: 20px; font-weight: 900; font-size: 0.7rem; color: var(--text); transition: all 0.3s; }
+
+        /* Page Content */
+        .page-container { text-align: center; background-color: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 400px; width: 85%; }
+        .title-wrapper { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; font-size: 1.5rem; font-weight: 900; }
+        .title-black { color: black; } .dark-mode .title-black { color: white; }
+        .title-purple { color: #5814BF; }
+        
+        /* Form Styles */
+        form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; text-align: left; }
+        label { font-weight: 900; font-size: 0.7rem; color: var(--secondary-text); }
+        input, textarea { width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 10px; background: var(--bg); color: var(--text); font-family: inherit; box-sizing: border-box; }
+        button { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 25px; font-weight: 900; cursor: pointer; margin-top: 10px; }
+
+        /* Purple WhatsApp Circle Button */
+        .wa-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: #5814BF; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 99999; text-decoration: none; transition: transform 0.3s; }
+        .wa-float:hover { transform: scale(1.1); }
+        .wa-float svg { width: 35px; height: 35px; fill: white; }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div style="font-weight: 900; letter-spacing: 1px;">LIST MIDMAN RASMI MALAYSIA</div>
+        <div class="menu-icon" onclick="toggleMenu()"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>
+    </header>
+
+    <div class="side-menu" id="sideMenu">
+        <a href="index.html" id="link-list">LIST MIDMAN</a>
+        <a href="infoscammer.html" id="link-info">INFO SCAMMER</a>
+        <a href="sellertrusted.html" id="link-seller">SELLER TRUSTED</a>
+        <a href="permohonan.html" id="link-permohonan">PERMOHONAN</a>
+        <button class="theme-toggle" onclick="toggleTheme()" style="margin-top: 15px;">SWITCH TO DARK MODE</button>
+        <div class="menu-footer">LIST MIDMAN RASMI MALAYSIA ® 2026</div>
+    </div>
+
+    <div class="page-container">
+        <h1 class="title-wrapper">
+            <span class="title-black">PERMOHONAN</span>
+            <span class="title-purple">MEMASUKKAN ORANG</span>
+        </h1>
+        <p style="font-weight: 700; font-size: 0.8rem; color: var(--secondary-text);">SILA ISI FORM DI BAWAH UNTUK MEMASUKKAN ORANG</p>
+
+        <form id="mohonForm">
+            <label>NAMA:</label><input type="text" id="nama" required>
+            <label>NO. HP:</label><input type="tel" id="hp" required>
+            <label>NAMA STORE:</label><input type="text" id="store" required>
+            <label>EXPERIENCE MID:</label><input type="text" id="exp" required>
+            <label>EMAIL:</label><input type="email" id="email" required>
+            <label>DESKRIPSI:</label><textarea id="desc" rows="4" required></textarea>
+            <button type="button" onclick="submitForm()">HANTAR PERMOHONAN</button>
+        </form>
+    </div>
+
+    <a href="https://wa.me/60175970694" class="wa-float" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.57 6.57 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.431.05-.198-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+        </svg>
+    </a>
+
+    <script>
+        function toggleMenu() { const menu = document.getElementById('sideMenu'); if (menu.classList.contains('show')) { menu.classList.remove('show'); setTimeout(() => { menu.style.display = 'none'; }, 400); } else { menu.style.display = 'flex'; setTimeout(() => { menu.classList.add('show'); }, 10); } }
+        function toggleTheme() { const body = document.body; const btn = document.querySelector('.theme-toggle'); body.classList.toggle('dark-mode'); btn.innerText = body.classList.contains('dark-mode') ? 'SWITCH TO LIGHT MODE' : 'SWITCH TO DARK MODE'; }
+        
+        function submitForm() {
+            const nama = document.getElementById('nama').value;
+            const hp = document.getElementById('hp').value;
+            const store = document.getElementById('store').value;
+            const exp = document.getElementById('exp').value;
+            const email = document.getElementById('email').value;
+            const desc = document.getElementById('desc').value;
+            
+            const subject = "Permohonan Baru - " + nama;
+            const body = `Nama: ${nama}%0D%0AHP: ${hp}%0D%0AStore: ${store}%0D%0AExperience: ${exp}%0D%0AEmail: ${email}%0D%0ADeskripsi: ${desc}`;
+            
+            window.location.href = `mailto:ipanzzmid@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        window.onload = function() {
+            const path = window.location.pathname;
+            if (path.includes("permohonan.html")) {
+                document.getElementById('link-permohonan').classList.add('active');
+            }
+        };
+    </script>
+</body>
+</html>
